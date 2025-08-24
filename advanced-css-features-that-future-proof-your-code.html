@@ -1,18 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Advanced css features that future proof your code">
-<title>Advanced css features that future proof your code</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Advanced CSS Features That Future-Proof Your Code: Custom properties, modern color functions, logical properties, and container queries.">
+  <title>Advanced CSS Features That Future-Proof Your Code</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<nav>
-<a href="index.html">Home</a>
-<a href="essential-selectors-that-boost-your-css-efficiency.html">Essential selectors that boost your css efficiency</a><a href="layout-techniques-that-solve-common-design-problems.html">Layout techniques that solve common design problems</a><a href="visual-effects-that-enhance-user-experience.html">Visual effects that enhance user experience</a><a href="responsive-design-strategies-that-work-across-devices.html">Responsive design strategies that work across devices</a><a href="performance-optimization-tricks-that-speed-up-your-site.html">Performance optimization tricks that speed up your site</a><a href="advanced-css-features-that-future-proof-your-code.html">Advanced css features that future proof your code</a><a href="mastering-css-techniques.html">Mastering css techniques</a>
+  
+  <nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="essential-selectors-that-boost-your-css-efficiency.html">Selectors</a></li>
+<li><a href="layout-techniques-that-solve-common-design-problems.html">Layouts</a></li>
+<li><a href="visual-effects-that-enhance-user-experience.html">Effects</a></li>
+<li><a href="responsive-design-strategies-that-work-across-devices.html">Responsive</a></li>
+<li><a href="performance-optimization-tricks-that-speed-up-your-site.html">Performance</a></li>
+<li><a href="advanced-css-features-that-future-proof-your-code.html">Advanced</a></li>
+<li><a href="mastering-css-techniques.html">Mastering</a></li>
+</ul>
 </nav>
-<h1>Advanced css features that future proof your code</h1>
-<p>Content goes here...</p>
-</body>
-</html>
+  <h1>Advanced CSS Features That Future-Proof Your Code</h1>
+
+  <h2>Harness CSS Custom Properties for Dynamic Theming</h2>
+  <p>CSS custom properties (variables) provide flexibility for maintainable, dynamic stylesheets. They allow reusable values that can be updated in real-time via JavaScript, ideal for themes, responsive breakpoints, and component-based architecture.</p>
+  <pre><code>
+:root {
+  --primary-color: #3498db;
+  --font-size-base: 16px;
+  --spacing-unit: 8px;
+}
+
+.button {
+  background-color: var(--primary-color);
+  font-size: var(--font-size-base);
+  padding: calc(var(--spacing-unit) * 2);
+}
+  </code></pre>
+  <p>You can update properties dynamically with JavaScript:</p>
+  <pre><code>
+document.documentElement.style.setProperty('--primary-color', '#e74c3c');
+  </code></pre>
+  <p>Custom properties cascade naturally, so you can override them in different scopes:</p>
+  <pre><code>
+.dark-theme {
+  --primary-color: #2c3e50;
+  --background-color: #1a1a1a;
+  --text-color: #ffffff;
+}
+  </code></pre>
+
+  <h2>Use Modern Color Functions and Spaces</h2>
+  <p>Modern CSS color functions like <code>hsl()</code>, <code>hsla()</code>, <code>lch()</code>, and <code>oklch()</code> offer better control and perceptual uniformity.</p>
+  <pre><code>
+:root {
+  --base-hue: 210;
+  --primary: hsl(var(--base-hue), 70%, 50%);
+  --primary-light: hsl(var(--base-hue), 70%, 70%);
+  --primary-dark: hsl(var(--base-hue), 70%, 30%);
+}
+
+.element {
+  background-color: color-mix(in srgb, blue 30%, white);
+  border-color: color-mix(in hsl, var(--primary) 80%, black);
+}
+
+.gradient {
+  background: linear-gradient(
+    45deg,
+    oklch(70% 0.15 180),
+    oklch(70% 0.15 270)
+  );
+}
+  </code></pre>
+
+  <h2>Implement CSS Logical Properties</h2>
+  <p>Logical properties adapt automatically to writing modes and text directions. They replace physical directions with <code>start</code>, <code>end</code>, <code>block</code>, and <code>inline</code> relationships.</p>
+  <pre><code>
+.card {
+  margin-inline: 1rem;
+  padding-block: 2rem;
+  border-inline-start: 4px solid var(--accent-color);
+}
+
+.navigation {
+  text-align: start;
+  padding-inline-end: 1rem;
+}
+
+.element {
+  margin-block: 1rem 2rem;
+  padding-inline: 0.5rem 1rem;
+  border-inline: 2px solid #333;
+}
+  </code></pre>
+
+  <h2>Apply CSS Container Queries for Scalable Components</h2>
+  <p>Container queries allow components to respond to their container's size, enabling modular and reusable designs.</p>
+  <pre><code>
+.card-container {
+  container-type: inline-size;
+  container-name: card;
+}
+
+@container card (min-width: 300px) {
+  .card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+  }
+}
+
+@container card (max-width: 299px) {
+  .card {
+    display: block;
+  }
+  
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+}
+
+/* Product card adapts to container */
+@container (min-width: 400px) {
+  .product-card {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+}
+
+@container (max-width: 399px) {
+  .product-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+/* Container height example */
+.hero-section {
+  container-type: size;
+}
+
+@container (min-height: 500px) {
+  .hero-content {
+    font-size: 5cqw;
+    padding: 2cq
